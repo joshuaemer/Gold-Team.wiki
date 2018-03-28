@@ -1,6 +1,7 @@
 Developer Documentation for Gold Team’s Rolled War II as of Alpha Release
 
 Project is developed in Unity using C#
+All prefabs and Scripts are located in the Assets Folder.
 Platforms currently supported:
 	Window, Linux32, Linux64
 	
