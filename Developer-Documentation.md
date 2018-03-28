@@ -120,11 +120,16 @@ AI:
 
 Animation:
 
-		State Transitions are controlled by the above script
-		Transitions and Conditions are color coded in the below diagram
-
-
-
+		State Transitions are controlled by the above script and SkeletonAnimatorController. Each state is a different animation with the exception of Entry and Exit.
+		Entry -> Run
+                Run -> Stand
+                Run ->Dead
+                Stand -> Attack
+                Stand -> Run
+                Stand  -> Death
+                Attack ->Stand
+                Attack -> Death
+                Death -> Exit
 
 	Handler:
 	The AIHandler controls the spawning of the AI as well as there direction, speed and drops.
@@ -145,18 +150,28 @@ Networking:
 Variables:
 	String gameType: This is set to either TDM or FFA depending on what game mode is selected on creation of the match.
 	Int numPlayers: This holds the number of players currently in the match
+
 	Dictionary <int, int> playerDict: This holds each player index and their assigned team. The team will be 1 or 2 if the game mode is TDM or the player index if the game mode is FFA.
+
 	NetworkManager manager:  This stores the network manager which gives the GameManager the number of players.
 
+
 Functions:
+
 void Update(): This is called every frame to check how many players are currently connected to the match. It only checks for the server, not the clients. Also this assigns each newly joined player’s team.
+
 public void SetGameType(string type): This is called during the creation of the match to tell the GameManager what game mode the match is.
+
 public string GetGameType(): This returns the current game mode.
+
 public int GetNumPlayers(): This returns the number of players.
+
 	Syncing:
 		Player Movement:
+
 In FPController, CmdUpdatePlayer(Vector3 pos, Quaternion rot) tells the server what “your” player’s position is. RpcUpdatePlayer(Vector3 pos, Quaternion rot) is the server telling every client where every other player was last seen and each player updates every other players position and rotation based off that information.
 		Damage:
+
 In FPController, public void TakeDamage(int damage) is responsible for telling a player when they have taken damage.
 Shooting, and throwing grenades, at players and enemies call the TakeDamage function to apply damage to their target.
 Grenades are synced by telling the server and each client that a grenade was spawned and applies the corresponding position, rotation and velocity.
@@ -169,19 +184,33 @@ bool inGame - This is used to disable the main menu when you join or create a ga
 bool toggle - This is used to display the player menu while in a match by pressing escape.
 GameObject mainMenu - This is the menu when you launch the game. It let’s you create a TDM or FFA match, join a match, and quit the game.
 GameObject playerMenu - This displays the scoreboard and buttons to leave the match, show the controls and quit the game.
+
 GameObject controllsMenu - This is the menu that shows the controls
+
 GameObject gameOver - This is the GameObject that displays “Game Over”
+
 Text score - This holds the text for the scoreboard 
+
 	Functions:
+
 public void HostTDM(NetworkManager manager) - Creates a TDM Match
+
 public void HostFFA(NetworkManager manager) - Creates a FFA Match
+
 public void ConfirmConnect() - This is used by PlayerConnector to make sure the player is fully connected before telling the PlayerConnector what game mode the match is.
+
 public void Quit() - Quits the game
+
 public void Disconnect(NetworkManager manager) - Disconnects the player from the match
+
 public void Controls() - Displays the controls menu
+
 public void ControllsBack() - Disables the controls menu and displays the player menu
+
 public void GameOver() - Displays “Game Over”
+
 public void Update() - This is used to check if the player is trying to open the player menu by pressing escape.
+
 
 Environment:
 
