@@ -98,9 +98,9 @@ public bool HasAmmoLeft(int id) returns true if there is ammo left for that gun
                       Grenades: 5
 
                Public variables:
-Variables that denote Audio portions of the gun mechanics
-    public AudioClip gun_shot;
-    public AudioSource source;
+    Variables that denote Audio portions of the gun mechanics
+        public AudioClip gun_shot
+        public AudioSource source
 
 
 ------------------------------------------------------------------------
