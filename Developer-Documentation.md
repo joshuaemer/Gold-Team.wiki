@@ -102,6 +102,7 @@ public bool HasAmmoLeft(int id) returns true if there is ammo left for that gun
         public AudioClip gun_shot
         public AudioSource source
 
+Note: Inside Update(), Input.getMouseButtonDown(0) returns if the left mouse button (LMB) was PRESSED on the current frame, whereas Input.getMouseButton(0) returns if the LMB was HELD DOWN.
 
 ------------------------------------------------------------------------
 
