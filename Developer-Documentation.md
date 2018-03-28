@@ -1,7 +1,6 @@
 Developer Documentation for Gold Team’s Rolled War II as of Alpha Release
 
 Project is developed in Unity using C#
-All prefabs and Scripts are located in the Assets Folder.
 Platforms currently supported:
 	Window, Linux32, Linux64
 	
@@ -69,12 +68,42 @@ public bool HasAmmoLeft(int id) returns true if there is ammo left for that gun
 
 
 	Fire Rates:
-		Script:
+		Script: WeaponMechanics.cs
+
+                Prefab: AK47, Grenade, Pistol, Shotgun, SMG, Sniper
 
 		Functions:
 		void Start() Gets the player’s inventory
 		void Update() Called every frame, checks if the player is switching weapons with the ‘e’ key, if they’re pressing the LMB down for selected weapons (semi-automatic fire), and if they’re holding the LMB down for selected weapons (automatic fire).
 		IEnumerator waitForNSeconds(float N) Calls the shoot() function (to take ammo from Inventory), sets a boolean variable to false for weapon cooldown (can not fire if false), delays the function by N seconds, re-sets the boolean to true, and exits the function.
+                void Shoot() Checks if there's ammunition left in the current slot of the inventory, and removes a bullet if so.  Also plays an audio clip of a pistol gunshot.
+                void cmdShoot(Vector3 pos, Vector3 rot) Function that takes in two vector3's (a position and a rotation value), and compares the tag of the receiver of the shots to Player and Monster, and will take 100 health from the player and monster, respectively.
+
+               Private Variables:
+    private bool weaponCooled = true: Bool variable to determine whether or not the weapon has cooled down directly after firing
+    /*Fire rates (in seconds) of each of the 6 weapons.*/
+    private float pistolFireRate
+    private float shotgun_fireRate
+    private float sniper_fireRate
+    private float AK_fireRate
+    private float M4_fireRate
+    private float grenade_fireRate
+    private int curr: The currently selected weapon index (0 through 5)
+             keeps track of what guns are in each slot based on ID
+                      Pistol: 0
+                      Shotgun: 1
+                      Sniper: 2
+                      AK47: 3
+                      M4: 4
+                      Grenades: 5
+
+               Public variables:
+Variables that denote Audio portions of the gun mechanics
+    public AudioClip gun_shot;
+    public AudioSource source;
+
+
+------------------------------------------------------------------------
 
 	Weapon Switching:
 		See Inventory System
@@ -88,6 +117,7 @@ public bool HasAmmoLeft(int id) returns true if there is ammo left for that gun
     		private int grenade_damage The amount of damage dealt by the grenade
     		private float g_force Force applied when thrown
 		public int id  The id of the weapon
+                
 	
 		Functions: 
 		
