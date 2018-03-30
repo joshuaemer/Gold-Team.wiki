@@ -88,8 +88,8 @@ public bool HasAmmoLeft(int id) returns true if there is ammo left for that gun
     private float AK_fireRate
     private float M4_fireRate
     private float grenade_fireRate
-    private int curr: The currently selected weapon index (0 through 5)
-             keeps track of what guns are in each slot based on ID
+    private int curr: The currently selected weapon ID (0 through 5)
+             IDs are as follows
                       Pistol: 0
                       Shotgun: 1
                       Sniper: 2
