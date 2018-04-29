@@ -243,6 +243,9 @@ public void GameOver() - Displays “Game Over”
 
 public void Update() - This is used to check if the player is trying to open the player menu by pressing escape.
 
+private bool OutOfBounds()- Returns true if the player is outside of the map.
+
+void OnGUI() - Fades the camera when the player is out of bounds. Teleports the player back onto the map and fades the camera back in.
 
 Environment:
 
