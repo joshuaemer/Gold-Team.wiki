@@ -221,15 +221,25 @@ GameObject controllsMenu - This is the menu that shows the controls
 
 GameObject gameOver - This is the GameObject that displays “Game Over”
 
+private uint lobbySize - this is the max amount of players allowed per lobby.
+
+private string lobbyName - this is the name of the lobby created. This is modified by an input field in game.
+
+public GameObject lobbyListItemPrefab - this is the button prefab that is created when RefreshLobbies find's lobbies. These buttons, when pressed, connect the player to the lobby.
+
 Text score - This holds the text for the scoreboard 
+
+float joinTime - this is used to check if a client has spent too long trying to connect to a lobby.
 
 	Functions:
 
-public void HostTDM(NetworkManager manager) - Creates a TDM Match
+public void CreateLobby() - Creates and hosts a lobby for up to 4 players to connect to.
 
-public void HostFFA(NetworkManager manager) - Creates a FFA Match
+public void ClearLobbyList() - Clear the list of lobbies, this is used with refresh lobbies so lobbies don't appear twice.
 
-public void ConfirmConnect() - This is used by PlayerConnector to make sure the player is fully connected before telling the PlayerConnector what game mode the match is.
+public void RefreshLobbies() - Gathers all the lobbies on the server and populates the lobby list.
+
+public void SetCursor() - this toggles locking the cursor so it doesn't appear in game unless navigating menus.
 
 public void Quit() - Quits the game
 
